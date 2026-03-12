@@ -10,7 +10,7 @@ import logging
 import time
 import traceback
 from contextlib import contextmanager
-from typing import Any, Callable, Generator, Optional, Type
+from typing import Any, Callable, Generator, Optional, Tuple, Type
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +57,7 @@ def retry(
     max_attempts: int = 3,
     delay: float = 1.0,
     backoff: float = 2.0,
-    exceptions: tuple[Type[Exception], ...] = (Exception,),
+    exceptions: Tuple[Type[Exception], ...] = (Exception,),
 ) -> Callable:
     """
     Decorator that retries a function on exception.

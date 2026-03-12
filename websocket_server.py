@@ -7,7 +7,7 @@ Provides real-time updates to web dashboards and external consumers.
 import asyncio
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, Optional, Set
 
 try:
@@ -41,7 +41,7 @@ class WebSocketServer:
         self._clients.add(websocket)
         client_addr = websocket.remote_address if hasattr(websocket, "remote_address") else "unknown"
         logger.info("WebSocket client connected: %s (total=%d)", client_addr, len(self._clients))
-        await self._send_to(websocket, {"type": "connected", "timestamp": datetime.utcnow().isoformat()})
+        await self._send_to(websocket, {"type": "connected", "timestamp": datetime.now(timezone.utc).isoformat()})
 
     async def _unregister(self, websocket: Any) -> None:
         """Remove a disconnected client."""
@@ -97,7 +97,7 @@ class WebSocketServer:
             msg_type = data.get("type", "unknown")
             logger.debug("Received from client: type=%s", msg_type)
             if msg_type == "ping":
-                await self._send_to(websocket, {"type": "pong", "timestamp": datetime.utcnow().isoformat()})
+                await self._send_to(websocket, {"type": "pong", "timestamp": datetime.now(timezone.utc).isoformat()})
         except json.JSONDecodeError:
             await self._send_to(websocket, {"type": "error", "message": "invalid JSON"})
 
@@ -153,7 +153,7 @@ class WebSocketServer:
             loop = None
         if loop and loop.is_running():
             asyncio.ensure_future(
-                self.enqueue({"type": "signal", "data": signal, "timestamp": datetime.utcnow().isoformat()})
+                self.enqueue({"type": "signal", "data": signal, "timestamp": datetime.now(timezone.utc).isoformat()})
             )
 
     def publish_trade(self, trade: Dict[str, Any]) -> None:
@@ -164,5 +164,5 @@ class WebSocketServer:
             loop = None
         if loop and loop.is_running():
             asyncio.ensure_future(
-                self.enqueue({"type": "trade", "data": trade, "timestamp": datetime.utcnow().isoformat()})
+                self.enqueue({"type": "trade", "data": trade, "timestamp": datetime.now(timezone.utc).isoformat()})
             )

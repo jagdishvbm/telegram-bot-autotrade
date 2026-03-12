@@ -7,7 +7,7 @@ profit factor, daily PnL, and exports trade history to CSV.
 
 import csv
 import logging
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
@@ -45,7 +45,7 @@ class Analytics:
             "pnl": float(trade.get("pnl", 0) or 0),
             "status": trade.get("status", "UNKNOWN"),
             "timestamp": trade.get(
-                "timestamp", datetime.utcnow().isoformat()
+                "timestamp", datetime.now(timezone.utc).isoformat()
             ),
             "date": str(date.today()),
         }

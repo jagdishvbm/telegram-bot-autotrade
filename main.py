@@ -11,7 +11,7 @@ import os
 import signal
 import sys
 import threading
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 import requests
@@ -53,7 +53,7 @@ _trading_engine: Optional["TradingEngine"] = None
 @app.route("/health", methods=["GET"])
 def health() -> Any:
     """Health-check endpoint."""
-    return jsonify({"status": "ok", "timestamp": datetime.utcnow().isoformat()})
+    return jsonify({"status": "ok", "timestamp": datetime.now(timezone.utc).isoformat()})
 
 
 @app.route("/status", methods=["GET"])
@@ -260,7 +260,7 @@ class TradingEngine:
             "stop_loss": signal_data.get("stop_loss"),
             "target": signal_data.get("targets", [None])[0],
             "order_type": "LIMIT" if signal_data.get("entry_price") else "MARKET",
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
         }
         try:
             result = self.openalgo.place_order(order)
