@@ -1,0 +1,39 @@
+telegram:
+  session_name: autotrade_session
+  channels: []          # populated at runtime from TELEGRAM_CHANNEL_IDS env var
+
+openalgo:
+  base_url: http://127.0.0.1:5000
+  timeout: 10           # HTTP request timeout in seconds
+
+trading:
+  max_daily_loss: 5000          # maximum cumulative loss per day (₹ / $)
+  max_position_size: 100000     # maximum notional value per position
+  max_daily_trades: 20          # maximum number of trades per day
+  default_quantity: 1           # lots / shares if signal doesn't specify qty
+  risk_per_trade: 1.0           # % of capital to risk on each trade
+
+signal_parser:
+  confidence_threshold: 0.5     # minimum confidence score to accept a signal
+  supported_formats:
+    - "BUY SYMBOL STRIKE TYPE @ PRICE, SL: X, Target: Y"
+    - "SELL SYMBOL STRIKE TYPE @ PRICE SL X TGT Y"
+    - "Buy SYMBOL above PRICE SL X Target Y"
+    - "SYMBOL STRIKE TYPE BUY @ PRICE SL X TARGET Y"
+
+flask:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+
+logging:
+  level: INFO
+  file: logs/autotrade.log
+  max_size: 10485760    # 10 MB
+  backup_count: 5
+
+prometheus:
+  enabled: true
+  port: 8000
+
+state_file: data/state.json

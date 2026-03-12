@@ -1,0 +1,49 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Git
+.git/
+.gitignore
+
+# Tests and coverage
+tests/
+.coverage
+htmlcov/
+coverage.xml
+.pytest_cache/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Secrets
+.env
+*.session
+*.session-journal
+
+# Documentation source
+docs/
+
+# Docker build files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# CI
+.github/
+
+# Logs and data (bind-mounted at runtime)
+logs/
+data/
+
+# README source
+README.md

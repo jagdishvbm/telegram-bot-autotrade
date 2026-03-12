@@ -1,0 +1,58 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pycache
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Environment files (secrets)
+.env
+# Keep the template
+!.env.example
+
+# Telethon session files (contain auth tokens)
+*.session
+*.session-journal
+
+# Test / coverage output
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.pytest_cache/
+.tox/
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs (keep directory placeholder)
+logs/*.log
+logs/*.log.*
+!logs/.gitkeep
+
+# Data files (keep directory placeholder)
+data/*.json
+data/*.csv
+!data/.gitkeep
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
